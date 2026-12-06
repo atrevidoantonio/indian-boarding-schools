@@ -5,14 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indian Boarding Schools in the United States</title>
 <meta name="description" content="An interactive map and record of 521 Indian boarding schools in the United States, 1819 to 1969">
+<link rel="canonical" href="https://atrevidoantonio.github.io/indian-boarding-schools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Indian Boarding Schools in the United States, 1819–1969">
+<meta property="og:description" content="“All the Indian there is in the race should be dead. Kill the Indian in him, and save the man.” Richard Henry Pratt, 1892. An interactive map and record of 521 Indian boarding schools in the United States">
+<meta property="og:url" content="https://atrevidoantonio.github.io/indian-boarding-schools/">
+<meta property="og:image" content="https://atrevidoantonio.github.io/indian-boarding-schools/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Map of Indian boarding schools across the United States, sized by documented deaths">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e8e8e8;--paper:#f4f4f4;--ink:#2d2d2d;--ink2:#5a5a5a;--mute:#8a8a8a;--rule:#d0d0d0;--rule2:#b9b9b9;
-  --accent:#8c5a3c;--accent-soft:#dddddd;--red:#a8432f;
+  --bg:#1D1E21;--paper:#2A2B2F;--ink:#ECEBE7;--ink2:#B9B8B2;--mute:#8E8D88;--rule:#3A3B40;--rule2:#55565C;
+  --accent:#E0745C;--accent-soft:#3A3B40;--red:#E0745C;
   --serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -56,11 +66,13 @@ nav a[aria-current=page]{font-weight:600}
 #map{position:relative;touch-action:pan-y}
 #map svg{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 #map svg:active{cursor:grabbing}
-.state{fill:var(--paper);stroke:#8a8a8a;stroke-width:.5;vector-effect:non-scaling-stroke}
-.nation{fill:none;stroke:#2d2d2d;stroke-width:.8;vector-effect:non-scaling-stroke}
-.res{fill:#e2c7a4;fill-opacity:.55;stroke:#c9a27a;stroke-width:.35;vector-effect:non-scaling-stroke}
+.state{fill:#4D4E55;stroke:#3A3B40;stroke-width:.5;vector-effect:non-scaling-stroke}
+.nation{fill:none;stroke:#6E6F76;stroke-width:.8;vector-effect:non-scaling-stroke}
+.res{fill:#66676E;fill-opacity:1;stroke:none;stroke-width:.35;vector-effect:non-scaling-stroke}
 .res-off .res{display:none}
-.pt{stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .25s}
+.pt.u{fill:none;stroke:#9A9BA1;stroke-width:.8;pointer-events:all}
+.legend button[data-c=U] i{background:none!important;box-shadow:inset 0 0 0 1px #9A9BA1}
+.pt{stroke:rgba(20,20,22,.55);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .25s}
 .pt.dim{opacity:.07;pointer-events:none}
 .pt.sel{stroke:#2d2d2d;stroke-width:1.5}
 .pt.feat{stroke:#2d2d2d;stroke-width:1}
@@ -75,7 +87,7 @@ nav a[aria-current=page]{font-weight:600}
 .legend button span{color:var(--mute)}
 .legend button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
 .legend button.sizek svg{display:block}
-.legend button.resk i{border-radius:2px;background:#e2c7a4;box-shadow:inset 0 0 0 1px #c9a27a}
+.legend button.resk i{border-radius:2px;background:#66676E}
 .yearbox{display:flex;align-items:baseline;gap:8px;height:28px}
 .yearbox[hidden]{display:none}
 .yearbox b{font:600 20px/1 var(--serif);font-variant-numeric:tabular-nums}
@@ -139,11 +151,11 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chips span{font-size:12.5px;font-weight:500;padding:4px 9px;background:var(--accent-soft)}
 .note{font-size:13px;color:var(--ink2);margin:10px 0 0;line-height:1.45}
-.chart{margin:12px 0 14px;padding:12px 10px 6px;background:#fff}
-.chart h3{margin:0 4px;font:700 14px/1.3 Arial,Helvetica,sans-serif;color:#2d2d2d}
-.chart p{margin:2px 4px 6px;font:12px/1.4 Arial,Helvetica,sans-serif;color:#5a5a5a}
+.chart{margin:12px 0 14px;padding:12px 10px 6px;background:none}
+.chart h3{margin:0 4px;font:700 14px/1.3 Arial,Helvetica,sans-serif;color:var(--ink)}
+.chart p{margin:2px 4px 6px;font:12px/1.4 Arial,Helvetica,sans-serif;color:var(--ink2)}
 .chart svg{display:block;width:100%;max-width:460px;height:auto;font-family:Arial,Helvetica,sans-serif;cursor:crosshair}
-.chart svg text{fill:#2d2d2d;font-size:10.5px}
+.chart svg text{fill:var(--ink2);font-size:10.5px}
 .ops{margin:0 0 18px}
 .ops h3{margin:0;font:700 14px/1.3 Arial,Helvetica,sans-serif;color:var(--ink)}
 .ops p{margin:2px 0 6px;font:12px/1.4 Arial,Helvetica,sans-serif;color:var(--ink2)}
@@ -259,11 +271,11 @@ const RES = JSON.parse($('d-res').textContent);
 const byId = new Map(SCHOOLS.map(s => [s.id, s]));
 
 const CATS = [
-  ['F', 'Federal', '#4a6178'],
-  ['C', 'Catholic', '#af5b5b'],
-  ['P', 'Protestant', '#506c64'],
-  ['M', 'Catholic and Protestant', '#8c6a3c'],
-  ['U', 'Operator not recorded', '#a39a91'],
+  ['F', 'Federal', '#F3F1EA'],
+  ['C', 'Catholic', '#E8B44A'],
+  ['P', 'Protestant', '#4FB3BF'],
+  ['M', 'Catholic and Protestant', '#B68BD6'],
+  ['U', 'Operator not recorded', '#9A9BA1'],
 ];
 const catColour = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
 const catName = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
@@ -290,7 +302,7 @@ const src = {
 };
 
 const FEATURED = [
-  { key: 'overview', name: 'Overview', card: 'All schools · 1819–1969', accent: '#8c5a3c', soft: '#dddddd', title: 'Indian Boarding Schools, 1819–1969',
+  { key: 'overview', name: 'Overview', card: 'All schools · 1819–1969', accent: '#E0745C', soft: '#3A3B40', title: 'Indian Boarding Schools, 1819–1969',
     lede: 'From 1819 to 1969 the federal government operated or funded boarding schools to remove Native children from their families and assimilate them. Churches ran many of the schools with federal money.',
     kv: [['Deaths documented', '3,104'], ['Schools (NABS)', '526'], ['Federal schools', '417'], ['Children identified', '18,624']],
     record: [
@@ -424,7 +436,7 @@ const FEATURED = [
     know: 'Catholic Sioux Congresses, gatherings of Lakota Catholics, met at the mission from 1893.', chips: ['Sicangu (Brulé) Lakota'] },
 ];
 FEATURED.forEach(f => {
-  if (f.id) { const s = byId.get(f.id); f.s = s; f.cat = s.c; f.accent = catColour[s.c]; f.soft = f.cat === 'C' ? '#f5e3e1' : '#e4e9ef'; }
+  if (f.id) { const s = byId.get(f.id); f.s = s; f.cat = s.c; f.accent = catColour[s.c]; f.soft = f.cat === 'C' ? '#3A3B40' : '#3A3B40'; }
 });
 const featByKey = Object.fromEntries(FEATURED.map(f => [f.key, f]));
 const featById = new Map(FEATURED.filter(f => f.id).map(f => [f.id, f]));
@@ -467,7 +479,7 @@ function draw() {
   gNation.selectAll('path').data([nation]).join('path').attr('class', 'nation').attr('d', path);
   const pts = SCHOOLS.filter(s => s.p).sort((a, b) => (b.d || 0) - (a.d || 0));
   gPts.selectAll('circle').data(pts, d => d.id).join('circle')
-    .attr('class', d => 'pt' + (featById.has(d.id) ? ' feat' : ''))
+    .attr('class', d => 'pt' + (d.c === 'U' ? ' u' : '') + (featById.has(d.id) ? ' feat' : ''))
     .attr('cx', d => d.p[0]).attr('cy', d => d.p[1]).attr('r', radius)
     .attr('fill', d => catColour[d.c])
     .on('pointerenter', (e, d) => showTip(e, d)).on('pointermove', (e, d) => showTip(e, d)).on('pointerleave', hideTip)
@@ -528,9 +540,9 @@ function drawTimeline() {
   tlx = d3.scaleLinear([1819, 1969], [12, w - 12]);
   const sy = d3.scaleLinear([0, PEAK.n], [base, base - 22]);
   const ser = SERIES.filter(d => d.y >= 1819);
-  tl.append('path').datum(ser).attr('fill', '#8c5a3c').attr('fill-opacity', .14).attr('d', d3.area().x(d => tlx(d.y)).y0(base).y1(d => sy(d.n)));
-  tl.append('line').attr('x1', tlx(1819)).attr('x2', tlx(1969)).attr('y1', base).attr('y2', base).attr('stroke', '#2d2d2d').attr('stroke-width', .7);
-  d3.range(1820, 1970, 5).forEach(y => tl.append('line').attr('x1', tlx(y)).attr('x2', tlx(y)).attr('y1', base).attr('y2', base + (y % 25 ? 3 : 6)).attr('stroke', '#2d2d2d').attr('stroke-width', .6));
+  tl.append('path').datum(ser).attr('fill', '#E2E0DA').attr('fill-opacity', .1).attr('d', d3.area().x(d => tlx(d.y)).y0(base).y1(d => sy(d.n)));
+  tl.append('line').attr('x1', tlx(1819)).attr('x2', tlx(1969)).attr('y1', base).attr('y2', base).attr('stroke', '#B9B8B2').attr('stroke-width', .7);
+  d3.range(1820, 1970, 5).forEach(y => tl.append('line').attr('x1', tlx(y)).attr('x2', tlx(y)).attr('y1', base).attr('y2', base + (y % 25 ? 3 : 6)).attr('stroke', '#B9B8B2').attr('stroke-width', .6));
   d3.range(1825, 1970, 25).forEach(y => tl.append('text').attr('x', tlx(y)).attr('y', base + 18).attr('text-anchor', 'middle').text(y));
   const rows = [12, 26, 40], used = rows.map(() => []);
   EVENTS.forEach(([y, label], i) => {
@@ -555,8 +567,8 @@ function drawNow() {
   g.selectAll('*').remove();
   tl.attr('aria-valuenow', yearMode ? year : null).attr('aria-valuetext', yearMode ? `${year}` : 'All years');
   if (!yearMode) return;
-  g.append('line').attr('x1', tlx(year)).attr('x2', tlx(year)).attr('y1', 4).attr('y2', base).attr('stroke', '#2d2d2d').attr('stroke-width', 1);
-  g.append('circle').attr('cx', tlx(year)).attr('cy', base).attr('r', 4).attr('fill', '#2d2d2d');
+  g.append('line').attr('x1', tlx(year)).attr('x2', tlx(year)).attr('y1', 4).attr('y2', base).attr('stroke', '#B9B8B2').attr('stroke-width', 1);
+  g.append('circle').attr('cx', tlx(year)).attr('cy', base).attr('r', 4).attr('fill', '#B9B8B2');
 }
 function yearAt(e) { const r = tl.node().getBoundingClientRect(); return tlx.invert((e.clientX - r.left) * (+tl.attr('viewBox').split(' ')[2]) / r.width); }
 let dragging = false;
@@ -648,10 +660,10 @@ document.querySelectorAll('.card').forEach(b => b.onclick = () => select(b.datas
 $('count').textContent = `${SCHOOLS.length} schools mapped`;
 function thumbs() {
   const pj = d3.geoAlbersUsa().fitExtent([[6, 8], [138, 108]], states), pa = d3.geoPath(pj);
-  const base = `<path d="${pa(nation)}" fill="#f4f4f4" stroke="#8a8a8a" stroke-width=".9"/>`;
+  const base = `<path d="${pa(nation)}" fill="#4D4E55" stroke="none" stroke-width=".9"/>`;
   FEATURED.forEach(f => {
     const el = document.querySelector(`.card[data-k="${f.key}"] svg`);
-    if (f.id) { const p = pj([f.s.x, f.s.y]); el.innerHTML = base + `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${f.accent}" opacity=".16"/><circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="${f.accent}" stroke="#fff" stroke-width="1"/>`; }
+    if (f.id) { const p = pj([f.s.x, f.s.y]); el.innerHTML = base + `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${f.accent}" opacity=".16"/><circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="${f.accent}"/>`; }
     else el.innerHTML = base + SCHOOLS.filter(s => s.p).map(s => { const p = pj([s.x, s.y]); return p ? `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.15" fill="${catColour[s.c]}"/>` : ''; }).join('');
   });
 }
@@ -695,7 +707,7 @@ function select(k) {
 }
 function selectSchool(s) {
   current = null; sel = s;
-  setAccent(catColour[s.c], s.c === 'C' ? '#f5e3e1' : s.c === 'P' ? '#e2ebe7' : '#ece6df');
+  setAccent(catColour[s.c], s.c === 'C' ? '#3A3B40' : '#3A3B40');
   document.querySelectorAll('.card').forEach(b => b.setAttribute('aria-pressed', false));
   header(`Inventory record, ${s.st}`, catName[s.c], s.n, s.l + (s.v ? `. Also recorded as ${s.v.replace(/;\s*/g, ', ')}.` : '.'));
   kv([['Opened', s.sd || 'Not recorded'], ['Closed', s.o ? 'Still operating' : s.ed || 'Not recorded'], ['Operator', s.op || 'Not recorded'], ['Deaths documented', s.d != null ? String(s.d) : 'Outside the Post’s study']]);
@@ -714,7 +726,7 @@ function chartHTML() {
 }
 function topHTML() {
   const top = SCHOOLS.filter(s => s.d).sort((a, b) => b.d - a.d).slice(0, 12), max = top[0].d;
-  return `<div class="ops top"><h3>Most Deaths Documented</h3><p>The Washington Post’s count for each school.</p>${top.map(s => `<button data-id="${s.id}"><span>${esc(s.n.replace(/ (Indian )?(Industrial |Training |Agricultural |Boarding )*(School|Institute)$/, '').replace(/Indian Industrial Training$/, ''))}</span><i style="width:${s.d / max * 100}%;background:${catColour[s.c]}"></i><em>${s.d}</em></button>`).join('')}</div>`;
+  return `<div class="ops top"><h3>Most Deaths Documented</h3><p>The Washington Post’s count for each school.</p>${top.map(s => `<button data-id="${s.id}"><span>${esc(s.n.replace(/ (Indian )?(Industrial |Training |Agricultural |Boarding )*(School|Institute)$/, '').replace(/Indian Industrial Training$/, ''))}</span><i style="width:${s.d / max * 100}%;background:var(--red)"></i><em>${s.d}</em></button>`).join('')}</div>`;
 }
 function opsHTML() {
   const max = Math.max(...Object.values(catCount));
@@ -723,20 +735,20 @@ function opsHTML() {
 function wireChart() {
   const el = d3.select('#chart'), m = { l: 34, r: 10, t: 10, b: 24 }, w = 340, h = 170;
   const x = d3.scaleLinear([1800, 1969], [m.l, w - m.r]), y = d3.scaleLinear([0, Math.ceil(PEAK.n / 50) * 50], [h - m.b, m.t]);
-  el.append('path').datum(SERIES).attr('fill', '#8c5a3c').attr('fill-opacity', .16).attr('d', d3.area().x(d => x(d.y)).y0(y(0)).y1(d => y(d.n)));
-  el.append('path').datum(SERIES).attr('fill', 'none').attr('stroke', '#8c5a3c').attr('stroke-width', 1.4).attr('d', d3.line().x(d => x(d.y)).y(d => y(d.n)));
+  el.append('path').datum(SERIES).attr('fill', '#E2E0DA').attr('fill-opacity', .1).attr('d', d3.area().x(d => x(d.y)).y0(y(0)).y1(d => y(d.n)));
+  el.append('path').datum(SERIES).attr('fill', 'none').attr('stroke', '#E2E0DA').attr('stroke-width', .7).attr('d', d3.line().x(d => x(d.y)).y(d => y(d.n)));
   const ax = el.append('g').attr('transform', `translate(0,${h - m.b})`);
-  ax.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('stroke', '#2d2d2d').attr('stroke-width', .6);
-  d3.range(1800, 1970, 5).forEach(t => ax.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y2', t % 25 ? 2 : 4).attr('stroke', '#2d2d2d').attr('stroke-width', .6));
+  ax.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('stroke', '#B9B8B2').attr('stroke-width', .6);
+  d3.range(1800, 1970, 5).forEach(t => ax.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y2', t % 25 ? 2 : 4).attr('stroke', '#B9B8B2').attr('stroke-width', .6));
   [1800, 1825, 1850, 1875, 1900, 1925, 1950].forEach(t => ax.append('text').attr('x', x(t)).attr('y', 15).attr('text-anchor', 'middle').text(t));
   const ay = el.append('g');
-  ay.append('line').attr('x1', m.l).attr('x2', m.l).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', '#2d2d2d').attr('stroke-width', .6);
-  d3.range(0, y.domain()[1] + 1, 25).forEach(t => ay.append('line').attr('x1', m.l).attr('x2', m.l - (t % 50 ? 2 : 4)).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', '#2d2d2d').attr('stroke-width', .6));
+  ay.append('line').attr('x1', m.l).attr('x2', m.l).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', '#B9B8B2').attr('stroke-width', .6);
+  d3.range(0, y.domain()[1] + 1, 25).forEach(t => ay.append('line').attr('x1', m.l).attr('x2', m.l - (t % 50 ? 2 : 4)).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', '#B9B8B2').attr('stroke-width', .6));
   d3.range(0, y.domain()[1] + 1, 50).forEach(t => ay.append('text').attr('x', m.l - 7).attr('y', y(t) + 3.5).attr('text-anchor', 'end').text(t));
-  el.append('circle').attr('cx', x(PEAK.y)).attr('cy', y(PEAK.n)).attr('r', 2.6).attr('fill', '#8c5a3c');
+  el.append('circle').attr('cx', x(PEAK.y)).attr('cy', y(PEAK.n)).attr('r', 2.6).attr('fill', '#E0745C');
   el.append('text').attr('x', x(PEAK.y) - 6).attr('y', y(PEAK.n) + 3).attr('text-anchor', 'end').text(`${PEAK.n} schools in ${PEAK.y}`);
   const cur = el.append('g').style('display', 'none');
-  cur.append('line').attr('y1', m.t).attr('y2', h - m.b).attr('stroke', '#2d2d2d').attr('stroke-width', .5);
+  cur.append('line').attr('y1', m.t).attr('y2', h - m.b).attr('stroke', '#B9B8B2').attr('stroke-width', .5);
   const ct = cur.append('text').attr('y', m.t + 8);
   el.on('pointermove', e => {
     const [px] = d3.pointer(e), yy = Math.round(Math.max(1819, Math.min(1969, x.invert(px)))), d = SERIES.find(s => s.y === yy);

@@ -10,11 +10,11 @@ const RES = JSON.parse($('d-res').textContent)
 const byId = new Map(SCHOOLS.map(s => [s.id, s]))
 
 const CATS = [
-  ['F', 'Federal', '#4a6178'],
-  ['C', 'Catholic', '#af5b5b'],
-  ['P', 'Protestant', '#506c64'],
-  ['M', 'Catholic and Protestant', '#8c6a3c'],
-  ['U', 'Operator not recorded', '#a39a91']
+  ['F', 'Federal', '#F3F1EA'],
+  ['C', 'Catholic', '#E8B44A'],
+  ['P', 'Protestant', '#4FB3BF'],
+  ['M', 'Catholic and Protestant', '#B68BD6'],
+  ['U', 'Operator not recorded', '#9A9BA1']
 ]
 const catColour = Object.fromEntries(CATS.map(c => [c[0], c[2]]))
 const catName = Object.fromEntries(CATS.map(c => [c[0], c[1]]))
@@ -90,8 +90,8 @@ const FEATURED = [
     key: 'overview',
     name: 'Overview',
     card: 'All schools · 1819–1969',
-    accent: '#8c5a3c',
-    soft: '#dddddd',
+    accent: '#E0745C',
+    soft: '#3A3B40',
     title: 'Indian Boarding Schools, 1819–1969',
     lede: 'From 1819 to 1969 the federal government operated or funded boarding schools to remove Native children from their families and assimilate them. Churches ran many of the schools with federal money.',
     kv: [
@@ -716,7 +716,7 @@ FEATURED.forEach(f => {
     f.s = s
     f.cat = s.c
     f.accent = catColour[s.c]
-    f.soft = f.cat === 'C' ? '#f5e3e1' : '#e4e9ef'
+    f.soft = f.cat === 'C' ? '#3A3B40' : '#3A3B40'
   }
 })
 const featByKey = Object.fromEntries(FEATURED.map(f => [f.key, f]))
@@ -821,7 +821,7 @@ function draw () {
     .selectAll('circle')
     .data(pts, d => d.id)
     .join('circle')
-    .attr('class', d => 'pt' + (featById.has(d.id) ? ' feat' : ''))
+    .attr('class', d => 'pt' + (d.c === 'U' ? ' u' : '') + (featById.has(d.id) ? ' feat' : ''))
     .attr('cx', d => d.p[0])
     .attr('cy', d => d.p[1])
     .attr('r', radius)
@@ -966,8 +966,8 @@ function drawTimeline () {
   const ser = SERIES.filter(d => d.y >= 1819)
   tl.append('path')
     .datum(ser)
-    .attr('fill', '#8c5a3c')
-    .attr('fill-opacity', 0.14)
+    .attr('fill', '#E2E0DA')
+    .attr('fill-opacity', 0.1)
     .attr(
       'd',
       d3
@@ -981,7 +981,7 @@ function drawTimeline () {
     .attr('x2', tlx(1969))
     .attr('y1', base)
     .attr('y2', base)
-    .attr('stroke', '#2d2d2d')
+    .attr('stroke', '#B9B8B2')
     .attr('stroke-width', 0.7)
   d3.range(1820, 1970, 5).forEach(y =>
     tl
@@ -990,7 +990,7 @@ function drawTimeline () {
       .attr('x2', tlx(y))
       .attr('y1', base)
       .attr('y2', base + (y % 25 ? 3 : 6))
-      .attr('stroke', '#2d2d2d')
+      .attr('stroke', '#B9B8B2')
       .attr('stroke-width', 0.6)
   )
   d3.range(1825, 1970, 25).forEach(y =>
@@ -1066,13 +1066,13 @@ function drawNow () {
     .attr('x2', tlx(year))
     .attr('y1', 4)
     .attr('y2', base)
-    .attr('stroke', '#2d2d2d')
+    .attr('stroke', '#B9B8B2')
     .attr('stroke-width', 1)
   g.append('circle')
     .attr('cx', tlx(year))
     .attr('cy', base)
     .attr('r', 4)
-    .attr('fill', '#2d2d2d')
+    .attr('fill', '#B9B8B2')
 }
 function yearAt (e) {
   const r = tl.node().getBoundingClientRect()
@@ -1288,14 +1288,14 @@ function thumbs () {
     pa = d3.geoPath(pj)
   const base = `<path d="${pa(
     nation
-  )}" fill="#f4f4f4" stroke="#8a8a8a" stroke-width=".9"/>`
+  )}" fill="#4D4E55" stroke="none" stroke-width=".9"/>`
   FEATURED.forEach(f => {
     const el = document.querySelector(`.card[data-k="${f.key}"] svg`)
     if (f.id) {
       const p = pj([f.s.x, f.s.y])
       el.innerHTML =
         base +
-        `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${f.accent}" opacity=".16"/><circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="${f.accent}" stroke="#fff" stroke-width="1"/>`
+        `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${f.accent}" opacity=".16"/><circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="${f.accent}"/>`
     } else
       el.innerHTML =
         base +
@@ -1474,7 +1474,7 @@ function selectSchool (s) {
   sel = s
   setAccent(
     catColour[s.c],
-    s.c === 'C' ? '#f5e3e1' : s.c === 'P' ? '#e2ebe7' : '#ece6df'
+    s.c === 'C' ? '#3A3B40' : '#3A3B40'
   )
   document
     .querySelectorAll('.card')
@@ -1563,9 +1563,7 @@ function topHTML () {
               ''
             )
             .replace(/Indian Industrial Training$/, '')
-        )}</span><i style="width:${(s.d / max) * 100}%;background:${
-          catColour[s.c]
-        }"></i><em>${s.d}</em></button>`
+        )}</span><i style="width:${(s.d / max) * 100}%;background:var(--red)"></i><em>${s.d}</em></button>`
     )
     .join('')}</div>`
 }
@@ -1587,8 +1585,8 @@ function wireChart () {
     y = d3.scaleLinear([0, Math.ceil(PEAK.n / 50) * 50], [h - m.b, m.t])
   el.append('path')
     .datum(SERIES)
-    .attr('fill', '#8c5a3c')
-    .attr('fill-opacity', 0.16)
+    .attr('fill', '#E2E0DA')
+    .attr('fill-opacity', 0.1)
     .attr(
       'd',
       d3
@@ -1600,8 +1598,8 @@ function wireChart () {
   el.append('path')
     .datum(SERIES)
     .attr('fill', 'none')
-    .attr('stroke', '#8c5a3c')
-    .attr('stroke-width', 1.4)
+    .attr('stroke', '#E2E0DA')
+    .attr('stroke-width', 0.7)
     .attr(
       'd',
       d3
@@ -1613,7 +1611,7 @@ function wireChart () {
   ax.append('line')
     .attr('x1', m.l)
     .attr('x2', w - m.r)
-    .attr('stroke', '#2d2d2d')
+    .attr('stroke', '#B9B8B2')
     .attr('stroke-width', 0.6)
   d3.range(1800, 1970, 5).forEach(t =>
     ax
@@ -1621,7 +1619,7 @@ function wireChart () {
       .attr('x1', x(t))
       .attr('x2', x(t))
       .attr('y2', t % 25 ? 2 : 4)
-      .attr('stroke', '#2d2d2d')
+      .attr('stroke', '#B9B8B2')
       .attr('stroke-width', 0.6)
   )
   ;[1800, 1825, 1850, 1875, 1900, 1925, 1950].forEach(t =>
@@ -1638,7 +1636,7 @@ function wireChart () {
     .attr('x2', m.l)
     .attr('y1', m.t)
     .attr('y2', h - m.b)
-    .attr('stroke', '#2d2d2d')
+    .attr('stroke', '#B9B8B2')
     .attr('stroke-width', 0.6)
   d3.range(0, y.domain()[1] + 1, 25).forEach(t =>
     ay
@@ -1647,7 +1645,7 @@ function wireChart () {
       .attr('x2', m.l - (t % 50 ? 2 : 4))
       .attr('y1', y(t))
       .attr('y2', y(t))
-      .attr('stroke', '#2d2d2d')
+      .attr('stroke', '#B9B8B2')
       .attr('stroke-width', 0.6)
   )
   d3.range(0, y.domain()[1] + 1, 50).forEach(t =>
@@ -1662,7 +1660,7 @@ function wireChart () {
     .attr('cx', x(PEAK.y))
     .attr('cy', y(PEAK.n))
     .attr('r', 2.6)
-    .attr('fill', '#8c5a3c')
+    .attr('fill', '#E0745C')
   el.append('text')
     .attr('x', x(PEAK.y) - 6)
     .attr('y', y(PEAK.n) + 3)
@@ -1673,7 +1671,7 @@ function wireChart () {
     .append('line')
     .attr('y1', m.t)
     .attr('y2', h - m.b)
-    .attr('stroke', '#2d2d2d')
+    .attr('stroke', '#B9B8B2')
     .attr('stroke-width', 0.5)
   const ct = cur.append('text').attr('y', m.t + 8)
   el.on('pointermove', e => {
