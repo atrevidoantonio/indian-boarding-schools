@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://atrevidoantonio.github.io/indian-boarding-schools/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Indian Boarding Schools in the United States, 1819–1969">
-<meta property="og:description" content="“All the Indian there is in the race should be dead. Kill the Indian in him, and save the man.” Richard Henry Pratt, 1892. An interactive map and record of 521 Indian boarding schools in the United States">
+<meta property="og:description" content="“All the Indian there is in the race should be dead. Kill the Indian in him, and save the man.” Richard Henry Pratt, National Conference of Charities and Correction, Denver, 1892. An interactive map and record of 521 Indian boarding schools in the United States">
 <meta property="og:url" content="https://atrevidoantonio.github.io/indian-boarding-schools/">
 <meta property="og:image" content="https://atrevidoantonio.github.io/indian-boarding-schools/og.png">
 <meta property="og:image:width" content="2400">
@@ -18,12 +18,12 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#1D1E21;--paper:#2A2B2F;--ink:#ECEBE7;--ink2:#B9B8B2;--mute:#8E8D88;--rule:#3A3B40;--rule2:#55565C;
   --accent:#E0745C;--accent-soft:#3A3B40;--red:#E0745C;
-  --serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;
+  --serif:Spectral,Georgia,serif;--sans:Roboto,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:400 15.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
@@ -271,10 +271,10 @@ const RES = JSON.parse($('d-res').textContent);
 const byId = new Map(SCHOOLS.map(s => [s.id, s]));
 
 const CATS = [
-  ['F', 'Federal', '#F3F1EA'],
-  ['C', 'Catholic', '#E8B44A'],
-  ['P', 'Protestant', '#4FB3BF'],
-  ['M', 'Catholic and Protestant', '#B68BD6'],
+  ['F', 'Federal', '#D6CEC3'],
+  ['C', 'Catholic', '#BE8A5E'],
+  ['P', 'Protestant', '#7F9CA5'],
+  ['M', 'Catholic and Protestant', '#A08A9E'],
   ['U', 'Operator not recorded', '#9A9BA1'],
 ];
 const catColour = Object.fromEntries(CATS.map(c => [c[0], c[2]]));

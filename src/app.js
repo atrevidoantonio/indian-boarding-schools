@@ -10,10 +10,10 @@ const RES = JSON.parse($('d-res').textContent)
 const byId = new Map(SCHOOLS.map(s => [s.id, s]))
 
 const CATS = [
-  ['F', 'Federal', '#F3F1EA'],
-  ['C', 'Catholic', '#E8B44A'],
-  ['P', 'Protestant', '#4FB3BF'],
-  ['M', 'Catholic and Protestant', '#B68BD6'],
+  ['F', 'Federal', '#D6CEC3'],
+  ['C', 'Catholic', '#BE8A5E'],
+  ['P', 'Protestant', '#7F9CA5'],
+  ['M', 'Catholic and Protestant', '#A08A9E'],
   ['U', 'Operator not recorded', '#9A9BA1']
 ]
 const catColour = Object.fromEntries(CATS.map(c => [c[0], c[2]]))
