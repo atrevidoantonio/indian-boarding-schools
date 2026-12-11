@@ -21,8 +21,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#1D1E21;--paper:#2A2B2F;--ink:#ECEBE7;--ink2:#B9B8B2;--mute:#8E8D88;--rule:#3A3B40;--rule2:#55565C;
-  --accent:#E0745C;--accent-soft:#3A3B40;--red:#E0745C;
+  --bg:#FFFFFF;--paper:#F4F4F4;--paper-hover:#ECECEC;--ink:#1A1A1A;--ink2:#4D4D4D;--mute:#7F7F7F;--rule:#E0E0E0;--rule2:#BDBDBD;
+  --accent:#1A1A1A;--accent-soft:#F4F4F4;--red:#6B1F1A;
   --serif:Spectral,Georgia,serif;--sans:Roboto,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -40,10 +40,10 @@ nav a[aria-current=page]{font-weight:600}
 .search{justify-self:end;position:relative;width:260px}
 .search input{width:100%;height:38px;border:0;background:var(--paper);padding:0 10px 0 32px;font-size:14.5px;outline:none;border-radius:4px}
 .search svg{position:absolute;left:10px;top:12px;width:15px;height:15px;color:var(--ink2)}
-.results{position:absolute;right:0;top:46px;width:360px;max-height:400px;overflow:auto;padding:4px;display:none;background:var(--paper);box-shadow:0 14px 34px -14px rgba(0,0,0,.32)}
+.results{position:absolute;right:0;top:46px;width:360px;max-height:400px;overflow:auto;padding:4px;display:none;background:#fff;border-radius:4px;box-shadow:0 14px 34px -12px rgba(0,0,0,.28)}
 .results.on{display:block}
-.results button{display:block;width:100%;text-align:left;padding:9px 10px;font-size:14.5px;font-weight:500;line-height:1.3}
-.results button:hover,.results button:focus-visible,.results button.hi{background:var(--accent-soft)}
+.results button{display:block;width:100%;text-align:left;padding:9px 10px;font-size:14.5px;font-weight:500;line-height:1.3;border-radius:3px}
+.results button:hover,.results button:focus-visible,.results button.hi{background:var(--paper)}
 .results small{display:block;color:var(--ink2);font-size:12.5px;font-weight:400;margin-top:2px}
 .intro{max-width:900px;margin:0 auto;padding:64px 24px 52px;text-align:center}
 .intro p.state{font:400 clamp(26px,3.1vw,40px)/1.22 var(--serif);letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
@@ -53,8 +53,8 @@ nav a[aria-current=page]{font-weight:600}
 .app{position:relative;z-index:1;display:grid;grid-template-columns:236px minmax(0,1fr) 380px;gap:36px;padding:20px 48px 40px}
 .side{display:flex;flex-direction:column}
 .side h2,.panel .kick{font-size:14px;font-weight:500;color:var(--ink2);margin:0 0 6px}
-.card{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:10px 4px 10px 12px;text-align:left;position:relative;border-radius:4px}
-.card:hover{background:rgba(255,255,255,.45)}
+.card{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:10px 8px 10px 12px;text-align:left;position:relative;border-radius:4px;transition:background .15s}
+.card:hover{background:var(--paper-hover)}
 .card svg.loc{width:52px;height:42px;display:block}
 .card b{display:block;font:500 17px/1.2 var(--serif)}
 .card small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;line-height:1.35}
@@ -66,33 +66,32 @@ nav a[aria-current=page]{font-weight:600}
 #map{position:relative;touch-action:pan-y}
 #map svg{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 #map svg:active{cursor:grabbing}
-.state{fill:#4D4E55;stroke:#3A3B40;stroke-width:.5;vector-effect:non-scaling-stroke}
-.nation{fill:none;stroke:#6E6F76;stroke-width:.8;vector-effect:non-scaling-stroke}
-.res{fill:#66676E;fill-opacity:1;stroke:none;stroke-width:.35;vector-effect:non-scaling-stroke}
+.state{fill:#FFFFFF;stroke:#2B2B2B;stroke-width:.5;vector-effect:non-scaling-stroke}
+.nation{fill:none;stroke:#2B2B2B;stroke-width:.7;vector-effect:non-scaling-stroke}
+.res{fill:#E0E0E0;fill-opacity:1;stroke:#A6A6A6;stroke-width:.35;vector-effect:non-scaling-stroke}
 .res-off .res{display:none}
-.pt.u{fill:none;stroke:#9A9BA1;stroke-width:.8;pointer-events:all}
-.legend button[data-c=U] i{background:none!important;box-shadow:inset 0 0 0 1px #9A9BA1}
-.pt{stroke:rgba(20,20,22,.55);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .25s}
-.pt.dim{opacity:.07;pointer-events:none}
-.pt.sel{stroke:#2d2d2d;stroke-width:1.5}
-.pt.feat{stroke:#2d2d2d;stroke-width:1}
-.call{position:absolute;z-index:2;left:0;top:0;font:500 13px/1.3 var(--sans);white-space:nowrap;padding:3px 8px;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.18);transition:opacity .3s}
-.call.on{background:var(--ink);color:var(--paper);font-weight:600}
+.pt{stroke:#FFFFFF;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .25s}
+.pt.dim{opacity:.1;pointer-events:none}
+.pt.feat{stroke:#FFFFFF;stroke-width:1.1}
+.pt.sel{stroke:#1A1A1A;stroke-width:1.6}
+.call{position:absolute;z-index:2;left:0;top:0;font:500 13px/1.3 var(--sans);white-space:nowrap;padding:3px 8px;background:rgba(255,255,255,.95);border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.16);transition:opacity .3s}
+.call.on{background:var(--ink);color:#fff;font-weight:600}
 .call.off{opacity:0;pointer-events:none}
-.lead{position:absolute;z-index:1;left:0;top:0;height:1px;background:rgba(45,45,45,.55);transform-origin:0 50%;pointer-events:none;transition:opacity .3s}
+.lead{position:absolute;z-index:1;left:0;top:0;height:1px;background:rgba(0,0,0,.4);transform-origin:0 50%;pointer-events:none;transition:opacity .3s}
 .lead.off{opacity:0}
 .legend{position:absolute;z-index:3;left:0;top:0;display:flex;flex-wrap:wrap;gap:4px 18px;max-width:100%;align-items:center}
 .legend button{display:flex;align-items:center;gap:7px;height:28px;font-size:13px;color:var(--ink2)}
+.legend button:hover{color:var(--ink)}
 .legend button i{width:9px;height:9px;border-radius:50%;display:block}
 .legend button span{color:var(--mute)}
-.legend button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.legend button[aria-pressed=false]{opacity:.38;text-decoration:line-through}
 .legend button.sizek svg{display:block}
-.legend button.resk i{border-radius:2px;background:#66676E}
+.legend button.resk i{border-radius:2px;background:#E0E0E0;box-shadow:inset 0 0 0 1px #A6A6A6}
 .yearbox{display:flex;align-items:baseline;gap:8px;height:28px}
 .yearbox[hidden]{display:none}
-.yearbox b{font:600 20px/1 var(--serif);font-variant-numeric:tabular-nums}
+.yearbox b{font:600 20px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--accent)}
 .yearbox span{font-size:13px;color:var(--ink2)}
-.tip{position:absolute;z-index:4;pointer-events:none;padding:8px 11px;font-size:13.5px;line-height:1.35;max-width:280px;opacity:0;transition:opacity .15s;background:var(--paper);box-shadow:0 8px 22px -10px rgba(0,0,0,.35)}
+.tip{position:absolute;z-index:4;pointer-events:none;padding:8px 11px;font-size:13.5px;line-height:1.35;max-width:280px;opacity:0;transition:opacity .15s;background:#fff;border-radius:4px;box-shadow:0 10px 26px -10px rgba(0,0,0,.3)}
 .tip.on{opacity:1}
 .tip b{display:block;font:600 14.5px/1.3 var(--serif)}
 .tip small{color:var(--ink2);font-size:12.5px}
@@ -101,9 +100,10 @@ nav a[aria-current=page]{font-weight:600}
 .tline text{fill:var(--ink2);font-size:11px}
 .tline text.ev{fill:var(--ink);font-size:11.5px}
 .tline .now text{fill:var(--ink);font-weight:600;font-size:12px}
-.bar{display:flex;gap:0;align-items:stretch;justify-content:center;margin:8px auto 0;width:max-content;max-width:100%;background:var(--paper)}
+.bar{display:flex;gap:0;align-items:stretch;justify-content:center;margin:8px auto 0;width:max-content;max-width:100%;background:var(--paper);border-radius:4px;overflow:hidden}
 .bar>*{height:40px;display:flex;align-items:center;flex:none}
 .bar .ic{width:42px;justify-content:center}
+.bar .ic:hover,.mode button:hover{background:var(--paper-hover)}
 .bar .ic svg{width:16px;height:16px}
 .zoom{gap:12px;padding:0 14px}
 .zoom button{width:18px;height:18px;font-size:17px;line-height:1;display:grid;place-items:center}
@@ -113,7 +113,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .zoom input{width:90px}
 .mode{padding:0}
 .mode button{height:100%;padding:0 16px;font-size:14px;font-weight:500;color:var(--ink2)}
-.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
 .panel{padding:0 0 18px;display:flex;flex-direction:column;max-height:calc(100svh - 40px);position:sticky;top:20px}
 .kick{display:flex;justify-content:space-between;gap:12px}
 .panel h1{font:500 clamp(32px,2.7vw,40px)/1.08 var(--serif);letter-spacing:-.02em;margin:6px 0 12px;text-wrap:balance}
@@ -123,6 +123,9 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .kv div{padding:7px 0}
 .kv dt{font-size:12px;color:var(--ink2);letter-spacing:.02em}
 .kv dd{margin:2px 0 0;font:600 18px/1.25 var(--serif);font-variant-numeric:lining-nums}
+.kv dd.death{color:var(--red)}
+.tip .death{color:var(--red)}
+.legend button.sizek svg{color:var(--red)}
 .tabs{display:flex;gap:22px;margin-bottom:6px;flex:none}
 .tabs button{height:38px;font-size:15px;font-weight:500;color:var(--ink2)}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
@@ -133,7 +136,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .st span.s{display:block;font-size:14px;color:var(--ink2);line-height:1.45;margin-top:2px}
 .st .pm{font-size:17px;font-style:normal;line-height:1;color:var(--ink2);text-align:right}
 .st .more{display:none;padding:0 18px 15px 0;font:400 16px/1.55 var(--serif);color:var(--ink)}
-.st .more a{font:600 13.5px var(--sans);text-decoration:none;color:var(--accent)!important;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.st .more a{font:600 13.5px var(--sans);text-decoration:none;color:var(--accent);cursor:pointer;white-space:nowrap}
 .st.open .more{display:block}
 .prose{font:400 16.5px/1.6 var(--serif);margin:12px 0}
 .tl{list-style:none;margin:0;padding:0}
@@ -149,7 +152,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .src small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
 .know{font:400 19px/1.4 var(--serif);margin:14px 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.chips span{font-size:12.5px;font-weight:500;padding:4px 9px;background:var(--accent-soft)}
+.chips span{font-size:12.5px;font-weight:500;padding:4px 9px;background:var(--accent-soft);border-radius:3px}
 .note{font-size:13px;color:var(--ink2);margin:10px 0 0;line-height:1.45}
 .chart{margin:12px 0 14px;padding:12px 10px 6px;background:none}
 .chart h3{margin:0 4px;font:700 14px/1.3 Arial,Helvetica,sans-serif;color:var(--ink)}
@@ -161,10 +164,10 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .ops p{margin:2px 0 6px;font:12px/1.4 Arial,Helvetica,sans-serif;color:var(--ink2)}
 .ops button{display:grid;grid-template-columns:150px 1fr 36px;align-items:center;gap:10px;width:100%;text-align:left;font-size:13.5px;color:var(--ink2);padding:3px 0}
 .ops button:hover span{color:var(--ink);text-decoration:underline}
-.ops button i{display:block;height:8px}
+.ops button i{display:block;height:8px;border-radius:2px}
 .ops button em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .ops div{display:grid;grid-template-columns:140px 1fr 36px;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2);padding:3px 0}
-.ops i{display:block;height:8px}
+.ops i{display:block;height:8px;border-radius:2px}
 .ops em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 footer{position:relative;z-index:1;padding:20px 48px 32px;font-size:12.5px;color:var(--ink2);line-height:1.55}
 footer p{max-width:1000px;margin:0}
@@ -218,7 +221,7 @@ footer p{max-width:1000px;margin:0}
 <section class="intro" id="intro">
   <p class="state">Between 1828 and 1970, at least <b>3,104</b> Native children died at Indian boarding schools in the United States.</p>
   <p class="sub">The federal government and the churches ran more than 500 schools to remove children from their nations. This map records 521 of them, who operated each one, and the years they were open.</p>
-  <div class="attr">Death count: The Washington Post, 2024 · Schools: NABS and NCTR inventory</div>
+  <div class="attr">Death count: The Washington Post, 2024. Schools: NABS and NCTR inventory</div>
 </section>
 <main class="app" id="top">
   <aside class="side" id="schools" aria-label="Featured schools">
@@ -255,7 +258,7 @@ footer p{max-width:1000px;margin:0}
     <div class="pane" id="p-sources" role="tabpanel" hidden></div>
   </aside>
 </main>
-<footer><p>Map: 521 schools with coordinates in the National Native American Boarding School Healing Coalition (NABS) and National Centre for Truth and Reconciliation inventory, retrieved November 2026. Operator categories follow the inventory's operator field and notes; schools without a recorded church or federal operator are shown as not recorded. Open schools are counted through 1969, the end of the period covered by the Interior Department's investigation. Reservation boundaries: U.S. Census Bureau, American Indian, Alaska Native and Native Hawaiian Areas, 2023. School narratives quoted in inventory records are written by the U.S. Department of the Interior. School-level death counts: The Washington Post, data-boarding-schools (CC BY-NC-SA 4.0), matched to inventory records by name and state; 3,093 of the Post’s 3,104 deaths fall at schools on this map, and the remaining 11 are at two schools the inventory does not map. The Post counted deaths only at the 417 federally funded schools on the Interior Department’s list. Circle size scales with the square root of the Post’s count. Death counts are minimums. The headline figure is The Washington Post’s 2024 count of 3,104; the Interior Department’s 973 covers federal schools only.</p></footer>
+<footer><p>Map covers 521 schools with coordinates in the National Native American Boarding School Healing Coalition (NABS) and National Centre for Truth and Reconciliation inventory, retrieved November 2026. Categories follow the NABS definitions, which are based on federal reports. Schools without a recorded church or federal sponsor are shown as not recorded. Schools active through 1969 are considered Open, which coincides with the end of the period covered by the Interior Department's investigation. Reservation boundaries: U.S. Census Bureau, American Indian, Alaska Native and Native Hawaiian Areas, 2023. School narratives quoted in inventory records are written by the U.S. Department of the Interior. Death numbers come from The Washington Post, data-boarding-schools (CC BY-NC-SA 4.0), and are matched to inventory records by name and state. Circle size is the square root of the Washington Post’s death count.</p></footer>
 <script type="application/json" id="d-schools">/*SCHOOLS*/</script>
 <script type="application/json" id="d-states">/*STATES*/</script>
 <script type="application/json" id="d-res">/*RES*/</script>
